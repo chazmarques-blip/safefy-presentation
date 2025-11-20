@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safefy - Apresentação de Investimento</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- AOS Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* Global Styles */
+        :root {
+            --bg-color: #0a0e27;
+            --primary-color: #00d9ff; /* Cyan */
+            --secondary-color: #00ff88; /* Lime */
+            --accent-color: #ff00ff; /* Magenta */
+            --text-color: #f0f0f0;
+            --text-light: #a0a0a0;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --gradient-1: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            --gradient-2: linear-gradient(45deg, var(--accent-color), var(--primary-color));
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        h1 { font-size: 3.5rem; line-height: 1.1; }
+        h2 { font-size: 2.5rem; }
+        h3 { font-size: 1.8rem; }
+        h4 { font-size: 1.4rem; }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--secondary-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        section {
+            padding: 6rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(10, 14, 39, 0.9); /* Slightly transparent */
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            transition: background-color 0.3s ease;
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .navbar .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .navbar .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .navbar .nav-links a {
+            font-weight: 600;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        .navbar .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-1);
+            transition: width 0.3s ease;
+        }
+
+        .navbar .nav-links a:hover::after,
+        .navbar .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 0.5rem;
+            z-index: 1001;
+        }
+
+        .hamburger .bar {
+            width: 25px;
+            height: 3px;
+            background-color: var(--primary-color);
+            margin: 4px 0;
+            transition: 0.4s;
+        }
+
+        /* Mobile Nav */
+        @media (max-width: 992px) {
+            .navbar .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--bg-color);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+                padding: 1rem 0;
+                text-align: center;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.5s ease-in-out;
+            }
+
+            .navbar .nav-links.active {
+                display: flex;
+                max-height: 300px; /* Adjust as needed */
+            }
+
+            .navbar .nav-links li {
+                margin: 0.5rem 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+        }
+
+        /* Breadcrumb & Progress Bar */
+        .progress-container {
+            position: fixed;
+            top: 70px; /* Below navbar */
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.05);
+            z-index: 999;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: var(--gradient-1);
+            transition: width 0.1s linear;
+        }
+
+        .breadcrumb {
+            position: fixed;
+            top: 80px; /* Below progress bar */
+            left: 0;
+            width: 100%;
+            padding: 0.5rem 1.5rem;
+            background-color: rgba(10, 14, 39, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 998;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .breadcrumb span {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: url('https://images.unsplash.com/photo-1518770660439-4636190af036?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') no-repeat center center/cover;
+            background-attachment: fixed; /* Parallax effect */
+            position: relative;
+            overflow: hidden;
+        }
+
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1;
+        }
+
+        #hero .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        #hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(0, 217, 255, 0.5);
+        }
+
+        #hero p {
+            font-size: 1.5rem;
+            color: var(--text-color);
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--gradient-2);
+            color: var(--text-color);
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 20px rgba(255, 0, 255, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 0, 255, 0.5);
+        }
+
+        /* General Section Styling */
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 15px rgba(0, 217, 255, 0.3);
+            display: inline-block;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.2);
+        }
+
+        .card h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .card p {
+            color: var(--text-light);
+        }
+
+        .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Market Pain */
+        #market-pain .chart-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-color);
+        }
+
+        /* Vision & Safefy Connect (Mermaid) */
+        .mermaid-container {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-color);
+            overflow-x: auto;
+            text-align: center;
+        }
+
+        .mermaid {
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            color: var(--text-color);
+        }
+
+        /* Calculadora */
+        #calculator .iframe-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-color);
+        }
+
+        #calculator .iframe-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 15px;
+        }
+
+        /* Financial Projections */
+        #financial-projections .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        #financial-projections .chart-card {
+            background-color: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-color);
+        }
+
+        /* Investment Request */
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background: var(--gradient-1);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+
+        .timeline-item {
+            padding: 1rem 0;
+            position: relative;
+            width: 50%;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            padding-right: 3rem;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            padding-left: 3rem;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background-color: var(--bg-color);
+            border: 4px solid var(--secondary-color);
+            top: 1.5rem;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-item:nth-child(even)::after {
+            left: -10px;
+        }
+
+        .timeline-content {
+            background-color: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-color);
+        }
+
+        .timeline-content h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
+        .allocation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .allocation-item {
+            background-color: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .allocation-item h4 {
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .allocation-item p {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Personagens */
+        .character-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .character-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: var(--gradient-1);
+            opacity: 0;
+            transform: rotate(45deg);
+            transition: opacity 0.5s ease;
+            z-index: 0;
+        }
+
+        .character-card:hover::before {
+            opacity: 0.1;
+        }
+
+        .character-card .content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .character-card .char-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .character-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Contact */
+        #contact .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-color);
+        }
+
+        #contact .contact-form .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        #contact .contact-form label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        #contact .contact-form input,
+        #contact .contact-form textarea {
+            width: 100%;
+            padding: 1rem;
+            background-color: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease, background-color 0.3s ease;
+        }
+
+        #contact .contact-form input:focus,
+        #contact .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background-color: rgba(0, 217, 255, 0.05);
+        }
+
+        #contact .contact-form textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        #contact .contact-form button {
+            width: 100%;
+            padding: 1rem;
+            background: var(--gradient-1);
+            color: var(--text-color);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 217, 255, 0.3);
+        }
+
+        #contact .contact-form button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 217, 255, 0.5);
+        }
+
+        /* Glossário */
+        #glossary dl {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        #glossary dt {
+            font-weight: 700;
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        #glossary dt::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+
+        #glossary dd {
+            margin-left: 1.5rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        #glossary dd:last-of-type {
+            border-bottom: none;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #05071a;
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .footer p {
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .footer .social-links {
+            margin-top: 1.5rem;
+        }
+
+        .footer .social-links a {
+            display: inline-block;
+            margin: 0 0.8rem;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .footer .social-links a:hover {
+            color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            h2 { font-size: 2rem; }
+            #hero h1 { font-size: 3.5rem; }
+            #hero p { font-size: 1.2rem; }
+            .section-title h2 { font-size: 2.2rem; }
+
+            .timeline::before {
+                left: 1.5rem;
+            }
+            .timeline-item {
+                width: 100%;
+                padding-left: 3rem;
+                padding-right: 1rem;
+            }
+            .timeline-item:nth-child(odd) {
+                left: 0;
+                text-align: left;
+                padding-right: 1rem;
+            }
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            .timeline-item::after {
+                left: 0.5rem;
+            }
+            .timeline-item:nth-child(odd)::after {
+                left: 0.5rem;
+            }
+
+            .breadcrumb {
+                top: 60px; /* Adjust for smaller navbar */
+                padding: 0.5rem 1rem;
+            }
+            .progress-container {
+                top: 50px;
+            }
+            .navbar {
+                padding: 0.8rem 0;
+            }
+            .navbar .logo {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 2.5rem; }
+            #hero h1 { font-size: 2.8rem; }
+            #hero p { font-size: 1rem; }
+            .btn { padding: 0.8rem 2rem; font-size: 0.9rem; }
+            .section-title h2 { font-size: 1.8rem; }
+            .card-grid { grid-template-columns: 1fr; }
+            .allocation-grid { grid-template-columns: 1fr; }
+            .footer .social-links a { margin: 0 0.5rem; }
+        }
+
+        /* Utility Classes */
+        .text-center { text-align: center; }
+        .mb-4 { margin-bottom: 2rem; }
+        .mb-6 { margin-bottom: 3rem; }
+        .mt-6 { margin-top: 3rem; }
+        .mt-8 { margin-top: 4rem; }
+        .text-gradient {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .text-gradient-accent {
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#hero" class="logo">Safefy</a>
+            <ul class="nav-links">
+                <li><a href="#hero" class="nav-link">Home</a></li>
+                <li><a href="#market-pain" class="nav-link">Mercado</a></li>
+                <li><a href="#vision" class="nav-link">Visão</a></li>
+                <li><a href="#business-model" class="nav-link">Modelo</a></li>
+                <li><a href="#calculator" class="nav-link">Calculadora</a></li>
+                <li><a href="#safefy-connect" class="nav-link">Safefy Connect</a></li>
+                <li><a href="#financial-projections" class="nav-link">Finanças</a></li>
+                <li><a href="#investment-request" class="nav-link">Investimento</a></li>
+                <li><a href="#characters" class="nav-link">Personagens</a></li>
+                <li><a href="#glossary" class="nav-link">Glossário</a></li>
+                <li><a href="#contact" class="nav-link">Contato</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb" id="breadcrumb">
+        Você está em: <span id="currentSection">Home</span>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
+            <h1>Seguros Obsoletos.<br><span class="text-gradient">Inteligência Ativa.</span></h1>
+            <p>Reinventando a proteção para o mundo conectado. Safefy é a insurtech que você esperava.</p>
+            <a href="#market-pain" class="btn">Descubra Mais</a>
+        </div>
+    </section>
+
+    <!-- Market Pain Section -->
+    <section id="market-pain">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>O Mercado <span class="text-gradient-accent">Estagnado</span></h2>
+                <p>Um setor de $280 bilhões, preso no passado. A Safefy está aqui para mudar isso.</p>
+            </div>
+            <div class="chart-container" data-aos="fade-up" data-aos-delay="200">
+                <canvas id="marketPainChart"></canvas>
+            </div>
+            <p class="text-center mt-4" data-aos="fade-up" data-aos-delay="300">Enquanto a tecnologia avança, o setor de seguros permanece com processos lentos, burocráticos e desconectados das necessidades do consumidor moderno. Uma oportunidade massiva para inovação.</p>
+        </div>
+    </section>
+
+    <!-- Safefy Vision Section -->
+    <section id="vision">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Nossa <span class="text-gradient">Visão Disruptiva</span></h2>
+                <p>Do modelo tradicional reativo para uma proteção proativa e inteligente.</p>
+            </div>
+            <div class="mermaid-container" data-aos="fade-up" data-aos-delay="200">
+                <pre class="mermaid">
+                    graph TD
+                        A[Modelo Tradicional] --> B{Burocracia & Ineficiência};
+                        B --> C[Experiência do Cliente Ruim];
+                        C --> D[Altos Custos Operacionais];
+                        D --> E[Falta de Personalização];
+
+                        F[Safefy: O Futuro] --> G{Tecnologia & IA};
+                        G --> H[Experiência do Cliente Excepcional];
+                        H --> I[Eficiência Operacional];
+                        I --> J[Personalização em Tempo Real];
+                        J --> K[Proteção Proativa];
+
+                        style A fill:#ff00ff,stroke:#ff00ff,stroke-width:2px,color:#fff;
+                        style F fill:#00d9ff,stroke:#00d9ff,stroke-width:2px,color:#fff;
+                        linkStyle 0,1,2,3 stroke:#ff00ff,stroke-width:2px,stroke-dasharray: 5 5;
+                        linkStyle 4,5,6,7,8 stroke:#00d9ff,stroke-width:2px;
+                </pre>
+            </div>
+            <p class="text-center mt-4" data-aos="fade-up" data-aos-delay="300">A Safefy inverte a lógica do seguro, colocando o cliente no centro e usando dados e IA para prever e prevenir, não apenas reagir.</p>
+        </div>
+    </section>
+
+    <!-- Business Model Section -->
+    <section id="business-model">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Nosso <span class="text-gradient-accent">Modelo de Negócio</span></h2>
+                <p>Múltiplas fontes de receita para um crescimento sustentável e exponencial.</p>
+            </div>
+            <div class="card-grid">
+                <div class="card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="icon">💰</div>
+                    <h3>Comissões & Fees</h3>
+                    <p>Receita gerada pela intermediação de seguros e serviços adicionais, otimizada por IA.</p>
+                </div>
+                <div class="card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="icon">💎</div>
+                    <h3>Assinaturas Premium</h3>
+                    <p>Planos de subscrição para acesso a funcionalidades exclusivas, análises avançadas e suporte prioritário.</p>
+                </div>
+                <div class="card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="icon">🔗</div>
+                    <h3>Safefy Connect</h3>
+                    <p>Modelo de referral e parcerias estratégicas que geram receita viral e expansão de base.</p>
+                </div>
+            </div>
+            <p class="text-center mt-4" data-aos="fade-up" data-aos-delay="400">Nossa estrutura de receita é diversificada e escalável, projetada para maximizar o valor do cliente e a penetração de mercado.</p>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section id="calculator">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Experimente a <span class="text-gradient">Economia Safefy</span></h2>
+                <p>Não acredite apenas em nossas palavras. Calcule sua economia potencial agora!</p>
+            </div>
+            <div class="iframe-wrapper" data-aos="fade-up" data-aos-delay="200">
+                <iframe src="https://chazmarques-blip.github.io/safefy-calculator/" title="Safefy Calculator"></iframe>
+            </div>
+            <p class="text-center mt-4" data-aos="fade-up" data-aos-delay="300">Esta calculadora demonstra o poder da nossa abordagem personalizada e eficiente, traduzindo tecnologia em economia real para o consumidor.</p>
+        </div>
+    </section>
+
+    <!-- Safefy Connect Section -->
+    <section id="safefy-connect">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Safefy Connect: <span class="text-gradient-accent">Crescimento Viral</span></h2>
+                <p>Nosso motor de aquisição de clientes que transforma usuários em embaixadores.</p>
+            </div>
+            <div class="mermaid-container" data-aos="fade-up" data-aos-delay="200">
+                <pre class="mermaid">
+                    graph LR
+                        A[Usuário Ativo] -- Recomenda --> B{Novo Cliente};
+                        B -- Ativação --> C[Benefício para Usuário Ativo];
+                        C -- Incentivo --> A;
+                        B -- Recomenda --> D{Outro Novo Cliente};
+                        D -- Ativação --> C;
+
+                        subgraph Loop Viral
+                            A -- Compartilha --> B;
+                            B -- Engaja --> C;
+                            C -- Recompensa --> A;
+                        end
+
+                        style A fill:#00d9ff,stroke:#00d9ff,stroke-width:2px,color:#fff;
+                        style B fill:#00ff88,stroke:#00ff88,stroke-width:2px,color:#fff;
+                        style C fill:#ff00ff,stroke:#ff00ff,stroke-width:2px,color:#fff;
+                        style D fill:#00ff88,stroke:#00ff88,stroke-width:2px,color:#fff;
+                </pre>
+            </div>
+            <p class="text-center mt-4" data-aos="fade-up" data-aos-delay="300">O Safefy Connect é mais do que um programa de indicação; é um ecossistema que recompensa a lealdade e impulsiona o crescimento orgânico de forma exponencial.</p>
+        </div>
+    </section>
+
+    <!-- Financial Projections Section -->
+    <section id="financial-projections">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Projeções <span class="text-gradient">Financeiras</span></h2>
+                <p>Crescimento agressivo e unit economics saudáveis para um futuro promissor.</p>
+            </div>
+            <div class="chart-grid">
+                <div class="chart-card" data-aos="fade-up" data-aos-delay="100">
+                    <h3>TAM & Market Capture</h3>
+                    <canvas id="tamChart"></canvas>
+                </div>
+                <div class="chart-card" data-aos="fade-up" data-aos-delay="200">
+                    <h3>Trajetória de Clientes (5 Anos)</h3>
+                    <canvas id="growthChart"></canvas>
+                </div>
+                <div class="chart-card" data-aos="fade-up" data-aos-delay="300">
+                    <h3>Unit Economics (CAC vs LTV)</h3>
+                    <canvas id="unitEconomicsChart"></canvas>
+                </div>
+            </div>
+            <p class="text-center mt-4" data-aos="fade-up" data-aos-delay="400">Nossas projeções indicam uma rápida captura de mercado e um modelo financeiro robusto, com foco em rentabilidade e escalabilidade.</p>
+        </div>
+    </section>
+
+    <!-- Investment Request Section -->
+    <section id="investment-request">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Oportunidade de <span class="text-gradient-accent">Investimento</span></h2>
+                <p>Junte-se a nós para moldar o futuro dos seguros.</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item" data-aos="fade-right">
+                    <div class="timeline-content">
+                        <h4>Rodada Seed (2023)</h4>
+                        <p><strong>$2M levantados.</strong> Desenvolvimento MVP, equipe inicial, validação de mercado.</p>
+                    </div>
+                </div>
+                <div class="timeline-item" data-aos="fade-left">
+                    <div class="timeline-content">
+                        <h4>Rodada Série A (Atual)</h4>
+                        <p><strong>Buscando $15M.</strong> Expansão de equipe, desenvolvimento de produto, aquisição de clientes.</p>
+                    </div>
+                </div>
+                <div class="timeline-item" data-aos="fade-right">
+                    <div class="timeline-content">
+                        <h4>Rodada Série B (2026)</h4>
+                        <p><strong>Projeção de $50M.</strong> Expansão internacional, novas linhas de produto, consolidação de mercado.</p>
+                    </div>
+                </div>
+                <div class="timeline-item" data-aos="fade-left">
+                    <div class="timeline-content">
+                        <h4>Exit Strategy (2028+)</h4>
+                        <p><strong>IPO ou M&A.</strong> Posicionamento para aquisição por grande player ou abertura de capital.</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="text-center mt-6" data-aos="fade-up">Uso dos Fundos (Rodada Série A)</h3>
+            <div class="allocation-grid">
+                <div class="allocation-item" data-aos="fade-up" data-aos-delay="100">
+                    <h4>Desenvolvimento de Produto</h4>
+                    <p>40%</p>
+                </div>
+                <div class="allocation-item" data-aos="fade-up" data-aos-delay="200">
+                    <h4>Marketing & Aquisição</h4>
+                    <p>30%</p>
+                </div>
+                <div class="allocation-item" data-aos="fade-up" data-aos-delay="300">
+                    <h4>Expansão de Equipe</h4>
+                    <p>20%</p>
+                </div>
+                <div class="allocation-item" data-aos="fade-up" data-aos-delay="400">
+                    <h4>Capital de Giro</h4>
+                    <p>10%</p>
+                </div>
+            </div>
+            <p class="text-center mt-6" data-aos="fade-up" data-aos-delay="500">Estamos buscando um investimento de <strong>$15 milhões</strong> com um cheque mínimo de <strong>$500 mil</strong> para acelerar nossa visão e capturar uma fatia significativa deste mercado transformador.</p>
+        </div>
+    </section>
+
+    <!-- Characters Section -->
+    <section id="characters">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Nossos <span class="text-gradient">Públicos-Alvo</span></h2>
+                <p>Conheça as personas que impulsionam a Safefy.</p>
+            </div>
+            <div class="card-grid">
+                <div class="character-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="content">
+                        <div class="char-icon">🚗</div>
+                        <h3>O Motorista Moderno</h3>
+                        <p>Busca praticidade, economia e tecnologia. Quer um seguro que entenda seu estilo de vida conectado.</p>
+                    </div>
+                </div>
+                <div class="character-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="content">
+                        <div class="char-icon">🤝</div>
+                        <h3>O Parceiro Estratégico</h3>
+                        <p>Empresas de tecnologia, montadoras e IoT que buscam integrar soluções de seguros inovadoras.</p>
+                    </div>
+                </div>
+                <div class="character-card" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="content">
+                        <div class="char-icon">💼</div>
+                        <h3>O Investidor Visionário</h3>
+                        <p>Procura disrupção, alto potencial de retorno e um time experiente em um mercado bilionário.</p>
+                    </div>
+                </div>
+                <div class="character-card" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="content">
+                        <div class="char-icon">👨‍💻</div>
+                        <h3>O Desenvolvedor Tech</h3>
+                        <p>Profissionais que querem construir o futuro da insurtech, usando IA, dados e plataformas modernas.</p>
+                    </div>
+                </div>
+            </div>
+            <p class="text-center mt-4" data-aos="fade-up" data-aos-delay="500">Cada persona é fundamental para o ecossistema Safefy, contribuindo para nossa inovação e crescimento.</p>
+        </div>
+    </section>
+
+    <!-- Glossary Section -->
+    <section id="glossary">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2><span class="text-gradient-accent">Glossário</span> Insurtech</h2>
+                <p>Termos chave para entender o universo Safefy.</p>
+            </div>
+            <dl data-aos="fade-up" data-aos-delay="200">
+                <dt>Insurtech</dt>
+                <dd>Termo que combina "insurance" (seguro) e "technology" (tecnologia), referindo-se a empresas que usam inovação tecnológica para otimizar a eficiência e a experiência no setor de seguros.</dd>
+
+                <dt>Telemetria</dt>
+                <dd>Tecnologia que permite a medição e transmissão de dados de veículos em tempo real (ex: comportamento de direção), usada para personalizar prêmios de seguro.</dd>
+
+                <dt>IoT (Internet of Things)</dt>
+                <dd>Rede de objetos físicos ("coisas") incorporados com sensores, software e outras tecnologias com o propósito de conectar e trocar dados com outros dispositivos e sistemas pela internet.</dd>
+
+                <dt>Machine Learning (ML)</dt>
+                <dd>Subcampo da inteligência artificial que permite aos sistemas aprenderem e melhorarem a partir da experiência sem serem explicitamente programados, crucial para análise de risco e personalização na Safefy.</dd>
+
+                <dt>CAC (Customer Acquisition Cost)</dt>
+                <dd>Custo total de marketing e vendas para adquirir um novo cliente. Na Safefy, otimizado pelo modelo viral Safefy Connect.</dd>
+
+                <dt>LTV (Lifetime Value)</dt>
+                <dd>Receita total que uma empresa pode razoavelmente esperar de um único cliente ao longo de seu relacionamento. A Safefy foca em maximizar o LTV através da retenção e upsell.</dd>
+            </dl>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Pronto para <span class="text-gradient">Conectar?</span></h2>
+                <p>Entre em contato e vamos construir o futuro dos seguros juntos.</p>
+            </div>
+            <div class="contact-form" data-aos="fade-up" data-aos-delay="200">
+                <form action="#" method="POST">
+                    <div class="form-group">
+                        <label for="name">Seu Nome</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Seu Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="company">Empresa (Opcional)</label>
+                        <input type="text" id="company" name="company">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Sua Mensagem</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit">Enviar Mensagem</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <a href="#hero" class="logo">Safefy</a>
+            <p>&copy; 2024 Safefy. Todos os direitos reservados.</p>
+            <p>Transformando o futuro dos seguros com inteligência e inovação.</p>
+            <div class="social-links">
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Font Awesome for social icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <!-- AOS Library JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Mermaid.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true,
+            mirror: false
+        });
+
+        // Hamburger Menu Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+
+        // Smooth Scrolling for Nav Links
+        document.querySelectorAll('.nav-link').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                navLinks.classList.remove('active'); // Close mobile menu
+                hamburger.classList.remove('active'); // Close mobile menu icon
+
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100, // Adjust for fixed navbar/breadcrumb
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Progress Bar and Breadcrumb Logic
+        const progressBar = document.getElementById('progressBar');
+        const breadcrumb = document.getElementById('breadcrumb');
+        const currentSectionSpan = document.getElementById('currentSection');
+        const sections = document.querySelectorAll('section');
+        const navLinksList = document.querySelectorAll('.nav-link');
+
+        function updateProgressAndBreadcrumb() {
+            const scrollPx = document.documentElement.scrollTop || document.body.scrollTop;
+            const winHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (scrollPx / winHeight) * 100;
+            progressBar.style.width = scrolled + '%';
+
+            let currentActiveSection = 'Home';
+            let currentActiveLink = '#hero';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 150; // Adjust offset for navbar/breadcrumb
+                const sectionBottom = sectionTop + section.offsetHeight;
+
+                if (scrollPx >= sectionTop && scrollPx < sectionBottom) {
+                    currentActiveSection = section.id.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+                    currentActiveLink = `#${section.id}`;
+                }
+            });
+
+            currentSectionSpan.textContent = currentActiveSection;
+
+            navLinksList.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === currentActiveLink) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateProgressAndBreadcrumb);
+        window.addEventListener('resize', updateProgressAndBreadcrumb);
+        document.addEventListener('DOMContentLoaded', updateProgressAndBreadcrumb); // Initial load
+
+        // Chart.js Initialization
+        function initializeCharts() {
+            // Market Pain Chart
+            const marketPainCtx = document.getElementById('marketPainChart');
+            if (marketPainCtx) {
+                new Chart(marketPainCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Mercado Total (US$ Bilhões)', 'Crescimento Anual (%)'],
+                        datasets: [{
+                            label: 'Dados do Mercado',
+                            data: [280, 2], // $280B, 2% growth (stagnant)
+                            backgroundColor: [
+                                'rgba(0, 217, 255, 0.7)', // Cyan
+                                'rgba(255, 0, 255, 0.7)'  // Magenta
+                            ],
+                            borderColor: [
+                                'rgba(0, 217, 255, 1)',
+                                'rgba(255, 0, 255, 1)'
+                            ],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: { color: 'var(--text-light)' },
+                                grid: { color: 'rgba(255,255,255,0.1)' }
+                            },
+                            x: {
+                                ticks: { color: 'var(--text-light)' },
+                                grid: { color: 'rgba(255,255,255,0.1)' }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                display: false,
+                                labels: { color: 'var(--text-color)' }
+                            },
+                            title: {
+                                display: true,
+                                text: 'Mercado de Seguros Automotivos nos EUA: $280B, Crescimento Lento',
+                                color: 'var(--primary-color)',
+                                font: { size: 18, family: 'Poppins' }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // TAM Chart
+            const tamCtx = document.getElementById('tamChart');
+            if (tamCtx) {
+                new Chart(tamCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['TAM Total ($280B)', 'Mercado Capturável Safefy (20%)', 'Mercado Capturado (0.1%)'],
+                        datasets: [{
+                            data: [80, 19.9, 0.1], // 80% not capturable by Safefy, 19.9% capturable, 0.1% captured
+                            backgroundColor: [
+                                'rgba(255, 255, 255, 0.1)',
+                                'rgba(0, 255, 136, 0.7)', // Lime
+                                'rgba(0, 217, 255, 0.9)'  // Cyan
+                            ],
+                            borderColor: 'var(--bg-color)',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { color: 'var(--text-color)' }
+                            },
+                            title: {
+                                display: true,
+                                text: 'TAM & Potencial de Captura',
+                                color: 'var(--primary-color)',
+                                font: { size: 16, family: 'Poppins' }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Growth Chart
+            const growthCtx = document.getElementById('growthChart');
+            if (growthCtx) {
+                new Chart(growthCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Ano 1', 'Ano 2', 'Ano 3', 'Ano 4', 'Ano 5'],
+                        datasets: [{
+                            label: 'Clientes Ativos',
+                            data: [100000, 500000, 1500000, 3000000, 5000000],
+                            borderColor: 'var(--secondary-color)',
+                            backgroundColor: 'rgba(0, 255, 136, 0.2)',
+                            fill: true,
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: { color: 'var(--text-light)', callback: function(value) { return value / 1000000 + 'M'; } },
+                                grid: { color: 'rgba(255,255,255,0.1)' }
+                            },
+                            x: {
+                                ticks: { color: 'var(--text-light)' },
+                                grid: { color: 'rgba(255,255,255,0.1)' }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                display: false,
+                                labels: { color: 'var(--text-color)' }
+                            },
+                            title: {
+                                display: true,
+                                text: 'Projeção de Clientes Ativos (5 Anos)',
+                                color: 'var(--primary-color)',
+                                font: { size: 16, family: 'Poppins' }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Unit Economics Chart
+            const unitEconomicsCtx = document.getElementById('unitEconomicsChart');
+            if (unitEconomicsCtx) {
+                new Chart(unitEconomicsCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['CAC', 'LTV'],
+                        datasets: [{
+                            label: 'Valor ($)',
+                            data: [80, 400], // Fictional: CAC $80, LTV $400
+                            backgroundColor: [
+                                'rgba(255, 0, 255, 0.7)', // Magenta
+                                'rgba(0, 217, 255, 0.7)'  // Cyan
+                            ],
+                            borderColor: [
+                                'rgba(255, 0, 255, 1)',
+                                'rgba(0, 217, 255, 1)'
+                            ],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: { color: 'var(--text-light)' },
+                                grid: { color: 'rgba(255,255,255,0.1)' }
+                            },
+                            x: {
+                                ticks: { color: 'var(--text-light)' },
+                                grid: { color: 'rgba(255,255,255,0.1)' }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                display: false,
+                                labels: { color: 'var(--text-color)' }
+                            },
+                            title: {
+                                display: true,
+                                text: 'Unit Economics: CAC vs LTV (5x)',
+                                color: 'var(--primary-color)',
+                                font: { size: 16, family: 'Poppins' }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        // Initialize Mermaid
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'dark',
+            securityLevel: 'loose',
+            fontFamily: 'Inter, sans-serif',
+            themeVariables: {
+                primaryColor: 'var(--bg-color)',
+                primaryBorderColor: 'var(--primary-color)',
+                primaryTextColor: 'var(--text-color)',
+                secondaryColor: 'var(--card-bg)',
+                tertiaryColor: 'var(--card-bg)',
+                lineColor: 'var(--primary-color)',
+                textColor: 'var(--text-color)',
+                mainBkg: 'var(--bg-color)',
+                nodeBorder: 'var(--border-color)',
+                clusterBkg: 'var(--card-bg)',
+                clusterBorder: 'var(--border-color)',
+                edgeLabelBackground: 'var(--bg-color)'
+            }
+        });
+
+        // Call chart initialization after DOM is loaded
+        document.addEventListener('DOMContentLoaded', initializeCharts);
+
+    </script>
+</body>
+</html>
